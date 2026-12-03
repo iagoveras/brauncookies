@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cardápio da Braun Cookies: cookies estilo New York feitos em Ipatinga. Agende seu pedido pelo WhatsApp.">
+<meta property="og:title" content="Braun Cookies · Cardápio">
+<meta property="og:description" content="Cookies estilo New York feitos em Ipatinga. Agende seu pedido pelo WhatsApp.">
+<meta property="og:image" content="https://brauncookies.com.br/img/red-lemon.webp">
+<meta name="theme-color" content="#6B1E2D">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0;font:14px system-ui,sans-serif} img{max-width:100%} [hidden]{display:none!important}</style>
+<title>Cardápio Braun Cookies</title>
+<!--
+  COMO ATUALIZAR (Braun Cookies, link da bio)
+  - Edite a lista PRODUTOS no script lá embaixo (nome, preço, descrição, foto, selo).
+  - A ordem é automática: do mais barato ao mais caro.
+  - Fotos ficam na pasta img/ publicada junto (recortadas, sem fundo).
+  - Republicar no mesmo link atualiza a bio do Instagram na hora.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@400;500;600;700;800&display=swap">
+</head>
+<body>
+<style>
+  /* Layout: rolagem livre; capa como tampa da caixa, cards-etiqueta empilhados, faixa de texto que corre com a rolagem, pílula flutuante de pedido. */
+  :root{
+    --vinho:#6B1E2D; --vinho-esc:#4A1220; --creme:#F7EBDD; --creme-2:#EFDCC8; --rosa:#F3C9C8;
+    --zap:#1FAF5A; --amarelo:#F7C62F; --vermelho:#D7263D;
+    --display:'Gloock', Georgia, 'Times New Roman', serif;
+    --texto:'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color-scheme: light;
+  }
+  *{ box-sizing:border-box }
+  html{ background:var(--creme) }
+  body{ margin:0; background:var(--creme); color:var(--vinho); font-family:var(--texto); -webkit-tap-highlight-color:transparent; overflow-x:hidden }
+  #cardapio{ overflow-x:hidden; overflow-x:clip }
+  .wrap{ padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)) }
+
+  /* ---------- capa ---------- */
+  .capa{ position:relative; text-align:center; padding-block:28px 10px; overflow:hidden }
+  .capa .chamada{ font-weight:800; font-size:13px; letter-spacing:2.5px; text-transform:uppercase; line-height:1.5 }
+  .tampa{ position:relative; margin:14px auto 0; max-width:440px; background:var(--vinho); color:var(--creme); border-radius:34px; padding:30px 20px 214px; box-shadow:0 18px 34px rgba(74,18,32,.25) }
+  .tampa::before{ content:""; position:absolute; inset:10px; border:1.5px dashed rgba(247,235,221,.45); border-radius:26px; pointer-events:none }
+  .tampa .logo{ width:min(66%,260px); display:block; margin:0 auto }
+  .tampa .slogan{ margin:14px auto 0; max-width:26ch; font-size:14px; line-height:1.5; opacity:.92 }
+  .trio{ position:relative; height:0; max-width:440px; margin:0 auto }
+  .trio img{ position:absolute; width:29%; max-width:130px; filter:drop-shadow(0 12px 14px rgba(40,10,15,.4)); will-change:transform }
+  .trio .tras{ top:-178px; width:25%; max-width:112px; filter:drop-shadow(0 8px 10px rgba(40,10,15,.45)) }
+  .b1{ left:12%; animation:flutua 6s ease-in-out -3s infinite } .b2{ left:50%; margin-left:-12.5%; top:-188px !important; animation:flutua 5.2s ease-in-out -1.5s infinite } .b3{ right:12%; animation:flutua 5.8s ease-in-out -4s infinite }
+  .t1{ top:-96px; left:3%; animation:flutua 5s ease-in-out infinite } .t2{ top:-108px; left:50%; margin-left:-16%; width:32% !important; animation:flutua 6s ease-in-out -2s infinite } .t3{ top:-96px; right:3%; animation:flutua 5.5s ease-in-out -1s infinite }
+  .capa .local{ display:inline-block; margin-top:64px; font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; border:2px solid var(--vinho); border-radius:22px; padding:8px 16px; line-height:1.7; max-width:30em }
+
+  /* ---------- faixa que corre ---------- */
+  .faixa{ background:var(--vinho); color:var(--creme); overflow:hidden; padding-block:12px; margin-block:22px 8px; transform:rotate(-2.5deg) scale(1.06) }
+  .faixa .trilho{ display:flex; width:max-content; will-change:transform }
+  .faixa span{ font-family:var(--display); font-size:clamp(40px,12vw,64px); line-height:1; white-space:nowrap; padding-right:.5em; display:flex; align-items:center; gap:.5em }
+  .faixa i{ font-style:normal; color:var(--rosa); font-size:.55em }
+  .faixa.clara{ background:var(--rosa); color:var(--vinho); transform:rotate(2deg) scale(1.06); margin-block:6px 26px }
+  .faixa.clara i{ color:var(--vinho) }
+
+  /* ---------- título da seção ---------- */
+  .titulo{ text-align:center; padding-block:18px 6px }
+  .titulo h1{ font-family:var(--display); font-weight:400; font-size:clamp(44px,13vw,72px); line-height:1; margin:0 }
+  .titulo p{ margin:8px auto 0; max-width:32ch; font-size:13px; line-height:1.5; opacity:.85 }
+
+  /* ---------- cards (etiqueta) ---------- */
+  .lista{ display:flex; flex-direction:column; align-items:center; gap:22px; padding-block:18px 130px }
+  .card{ position:relative; width:100%; max-width:400px; border-radius:30px; background:var(--fundo,var(--creme-2)); overflow:hidden }
+  .card .dentro{ position:relative; padding:26px 22px 24px; display:flex; flex-direction:column; align-items:center; text-align:center }
+  .card .n{ position:absolute; top:14px; left:20px; font-family:var(--display); font-size:64px; line-height:1; color:var(--blob,var(--vinho)); opacity:.16; font-variant-numeric:tabular-nums }
+  .card .topo{ align-self:stretch; display:flex; justify-content:space-between; align-items:center; font-size:10.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:.7; padding-left:62px; min-height:22px }
+  .card h2{ font-family:var(--display); font-weight:400; font-size:clamp(28px,8.5vw,38px); line-height:1.05; margin:0; text-wrap:balance; max-width:12ch }
+  .card .peso{ font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; opacity:.6; margin-top:6px }
+  .foto{ position:relative; width:min(72vw,280px); max-width:100%; aspect-ratio:1; margin:14px 0 8px; display:grid; place-items:center }
+  .foto .luz{ position:absolute; inset:4%; border-radius:50%; background:radial-gradient(closest-side, var(--blob,var(--vinho)) 0%, transparent 100%); opacity:.32 }
+  .foto .riscos{ position:absolute; inset:-6%; width:112%; height:112%; color:var(--blob,var(--vinho)); overflow:visible; animation:respira 4.5s ease-in-out infinite; will-change:transform }
+  .riscos line, .riscos path{ fill:none; stroke:currentColor; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0 }
+  .riscos line{ stroke-width:2.4 } .riscos path{ stroke-width:1.3; opacity:.55 }
+  .foto .sombra{ position:absolute; left:20%; right:20%; bottom:4%; height:9%; border-radius:50%; background:radial-gradient(closest-side, rgba(40,10,15,.45), transparent); will-change:transform }
+  .foto img{ position:relative; width:84%; height:84%; object-fit:contain; filter:drop-shadow(0 12px 14px rgba(0,0,0,.35)); will-change:transform }
+  .selo{ position:static; z-index:2; font-size:10.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; padding:7px 12px; border-radius:30px; transform:rotate(-3deg) }
+  .selo.vermelha{ background:var(--vermelho); color:#fff } .selo.amarela{ background:var(--amarelo); color:var(--vinho) }
+  .card p{ margin:8px 0 0; font-size:13.5px; line-height:1.55; max-width:32ch; color:var(--vinho-esc) }
+  .acoes{ display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; margin-top:16px }
+  .preco{ font-weight:700; font-size:20px; padding:8px 20px; background:var(--creme); border:2px solid var(--vinho); border-radius:40px; font-variant-numeric:tabular-nums; position:relative }
+    .preco small{ font-weight:500; font-size:11px; margin-right:4px; opacity:.75 }
+  .quero{ font:600 14px var(--texto); text-decoration:none; background:var(--vinho); color:var(--creme); padding:11px 18px; border-radius:40px }
+  .quero:active{ transform:scale(.97) }
+  button.quero{ border:0; cursor:pointer }
+  .qtd{ display:inline-flex; align-items:center; background:var(--vinho); color:var(--creme); border-radius:40px; padding:4px }
+  .qtd button{ width:36px; height:36px; border:0; border-radius:50%; background:transparent; color:var(--creme); font:600 22px/1 var(--texto); cursor:pointer; display:grid; place-items:center }
+  .qtd button:active{ background:rgba(247,235,221,.18) }
+  .qtd output{ min-width:30px; text-align:center; font-weight:700; font-size:17px; font-variant-numeric:tabular-nums }
+  .qtd .add{ width:auto; height:36px; padding:0 16px; border-radius:40px; font-size:14px; gap:6px; display:flex }
+  .card.tem .preco{ background:var(--vinho); color:var(--creme) }
+  .pulo{ animation:pulo .35s ease }
+  @keyframes pulo{ 40%{ transform:scale(1.08) } }
+
+  /* ---------- pedido (folha que sobe) ---------- */
+  .veu{ position:fixed; inset:0; z-index:20; background:rgba(40,10,15,.45); opacity:0; pointer-events:none; transition:opacity .3s }
+  .veu.aberto{ opacity:1; pointer-events:auto }
+  .folha{ position:fixed; left:0; right:0; bottom:0; z-index:21; margin:0 auto; max-width:480px; max-height:88vh; max-height:88svh; overflow-y:auto; overscroll-behavior:contain;
+          background:var(--creme); color:var(--vinho); border-radius:28px 28px 0 0; border:2px solid var(--vinho); border-bottom:0;
+          padding:10px max(18px, env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px, env(safe-area-inset-left,0px));
+          transform:translateY(105%); transition:transform .38s cubic-bezier(.2,.8,.2,1); will-change:transform }
+  .folha.aberto{ transform:none }
+  .folha .alca{ width:44px; height:5px; border-radius:5px; background:var(--vinho); opacity:.25; margin:0 auto 10px }
+  .folha h3{ font-family:var(--display); font-weight:400; font-size:clamp(24px,7.5vw,30px); margin:0 0 4px; display:flex; gap:12px; align-items:center }
+  .folha .fechar{ flex:none; width:44px; height:44px; border-radius:50%; border:2px solid var(--vinho); background:var(--creme); color:var(--vinho); cursor:pointer; display:grid; place-items:center; padding:0 }
+  .folha .fechar svg{ width:22px; height:22px }
+  .folha .fechar:active{ background:var(--creme-2) }
+  .itens{ list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:10px }
+  .itens li{ display:grid; grid-template-columns:48px 1fr auto; gap:10px; align-items:center; background:var(--creme-2); border-radius:18px; padding:8px 10px }
+  .itens img{ width:48px; height:48px; object-fit:contain }
+  .itens .nm{ font-weight:600; font-size:14px; line-height:1.25; min-width:0 }
+  .itens .nm small{ display:block; font-weight:500; opacity:.7; font-size:12px }
+  .itens .qtd{ padding:2px } .itens .qtd button{ width:30px; height:30px; font-size:19px } .itens .qtd output{ min-width:24px; font-size:15px }
+  .total{ display:flex; justify-content:space-between; align-items:baseline; margin-top:14px; padding-top:12px; border-top:1.5px dashed rgba(107,30,45,.35); font-size:15px }
+  .total b{ font-size:22px; font-variant-numeric:tabular-nums }
+  .obs{ font-size:12.5px; opacity:.8; margin:6px 0 0; line-height:1.5 }
+  .op{ display:flex; gap:10px; align-items:center; margin-top:12px; font-size:14px; font-weight:500 }
+  .op input[type=checkbox]{ width:20px; height:20px; accent-color:var(--vinho) }
+  .campo{ margin-top:12px; display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:600 }
+  .campo input{ font:500 15px var(--texto); color:var(--vinho); background:#fff; border:2px solid rgba(107,30,45,.35); border-radius:14px; padding:11px 14px }
+  .regra{ background:var(--creme-2); border-radius:12px; padding:8px 12px; opacity:1 }
+  .regra b{ font-weight:600 }
+  .agenda{ display:grid; grid-template-columns:1.3fr 1fr; gap:10px }
+  .agenda .campo{ min-width:0 }
+  .campo select{ font:500 15px var(--texto); color:var(--vinho); background:#fff; border:2px solid rgba(107,30,45,.35); border-radius:14px; padding:11px 10px; min-width:0; width:100% }
+  .campo input[type=date]{ min-width:0; width:100%; min-height:48px }
+  .campo input:focus{ outline:none; border-color:var(--vinho) }
+  .folha .zap{ margin-top:16px }
+  .vazio{ text-align:center; padding:18px 0 6px; font-size:14px }
+  button.zap{ width:100%; cursor:pointer; border:2px solid var(--vinho) }
+  .zap .cont{ background:#fff; color:var(--zap); border-radius:20px; padding:1px 9px; font-size:13px; font-weight:700 }
+  .card .caixa{ width:100%; border-radius:18px; margin:16px 0 6px }
+
+  .passos{ list-style:none; padding:0; margin:16px 0 0; display:flex; flex-direction:column; gap:12px; text-align:left; font-size:13.5px; line-height:1.5 }
+  .passos li{ display:flex; gap:12px; align-items:flex-start }
+  .passos i{ flex:none; font-style:normal; width:28px; height:28px; border-radius:50%; background:var(--vinho); color:var(--creme); display:grid; place-items:center; font-weight:700; font-size:13px }
+  .rodape{ text-align:center; font-size:12.5px; line-height:1.7; margin-top:6px }
+  .rodape a{ color:var(--vinho); font-weight:600 }
+  .rodape .num{ user-select:all; font-weight:600 }
+
+  /* ---------- pílula flutuante ---------- */
+  .pilula{ position:fixed; left:0; right:0; bottom:0; z-index:9; display:flex; justify-content:center; pointer-events:none;
+           padding:10px max(16px, env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px)) }
+  .pilula .caixinha{ pointer-events:auto; width:100%; max-width:420px; background:var(--creme); border:2px solid var(--vinho); border-radius:60px; padding:5px; box-shadow:0 10px 24px rgba(74,18,32,.25) }
+  .zap{ display:flex; align-items:center; justify-content:center; gap:10px; background:var(--zap); color:#fff; text-decoration:none; font:600 16px var(--texto); padding:13px 18px; border-radius:60px; border:2px solid var(--vinho) }
+  .zap:active{ transform:scale(.98) }
+  .zap svg{ width:22px; height:22px; flex:none }
+  .zap .qual{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0 }
+  a:focus-visible{ outline:3px solid var(--amarelo); outline-offset:3px }
+
+  /* ---------- animações (só transform/opacity) ---------- */
+  @keyframes gira{ to{ transform:rotate(360deg) } }
+  @keyframes respira{ 0%,100%{ transform:scale(1) rotate(0deg) } 50%{ transform:scale(1.045) rotate(4deg) } }
+  @keyframes flutua{ 0%,100%{ transform:translateY(0) rotate(-4deg) } 50%{ transform:translateY(-9px) rotate(4deg) } }
+  .mov .card{ transition:transform .8s cubic-bezier(.2,.8,.2,1), opacity .8s ease }
+  .mov .card.antes{ transform:translateY(60px) scale(.96); opacity:0 }
+  .mov .card .foto img{ transition:transform .95s cubic-bezier(.25,1.45,.5,1) .15s }
+  .mov .card.antes .foto img{ transform:translateY(-55%) rotate(-12deg) scale(.9) }
+  .mov .card .sombra{ transition:transform .95s cubic-bezier(.25,1.45,.5,1) .15s, opacity .6s .15s }
+  .mov .card.antes .sombra{ transform:scale(.3); opacity:0 }
+  .mov .card .riscos line, .mov .card .riscos path{ transition:stroke-dashoffset .5s cubic-bezier(.3,.7,.3,1) calc(.45s + var(--d,0s)) }
+  .mov .card.antes .riscos line, .mov .card.antes .riscos path{ stroke-dashoffset:1; transition:none }
+  .mov .card .luz{ transition:transform 1s ease .1s }
+  .mov .card.antes .luz{ transform:scale(.4) }
+  .mov .card .selo{ transition:transform .5s cubic-bezier(.3,1.6,.5,1) .6s, opacity .3s .6s }
+  .mov .card.antes .selo{ transform:rotate(-3deg) scale(1.6); opacity:0 }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation:none !important; transition:none !important }
+  }
+</style>
+
+<main id="cardapio"></main>
+
+<div class="pilula"><div class="caixinha">
+  <button class="zap" id="zap" type="button">
+    <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.770-1.09-4.52-3.93-4.66-4.11-.13-.18-1.11-1.48-1.110-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.220 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33Z"/></svg>
+    <span class="qual" id="zapTxt">Monte seu pedido</span>
+  </button>
+</div></div>
+
+<div class="veu" id="veu"></div>
+<section class="folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="folhaTit" aria-hidden="true">
+  <div class="alca"></div>
+  <h3><button class="fechar" id="fechar" type="button" aria-label="Voltar ao cardápio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="folhaTit">Agende seu pedido</span></h3>
+  <ul class="itens" id="itens"></ul>
+  <div class="total"><span>Total dos cookies</span><b id="total">R$ 0,00</b></div>
+  <p class="obs">O frete é calculado pelo seu endereço e a gente te passa no WhatsApp.</p>
+  <div class="agenda">
+    <label class="campo" for="dia">Para qual dia?<input id="dia" type="date"></label>
+    <label class="campo" for="turno">Período<select id="turno" disabled><option value="">Escolha o dia</option></select></label>
+  </div>
+  <p class="obs regra" id="regra">De segunda a sexta: <b>manhã ou noite</b>. Sábado e domingo: <b>manhã, tarde ou noite</b>.</p>
+  <p class="obs">Os pedidos são feitos sob encomenda. A gente confirma a data e o horário de entrega pelo WhatsApp.</p>
+  <label class="campo" for="nome">Seu nome (opcional)<input id="nome" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?"></label>
+  <a class="zap" id="enviar" href="https://wa.me/5531989504406" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.770-1.09-4.52-3.93-4.66-4.11-.13-.18-1.11-1.48-1.110-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.220 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33Z"/></svg>
+    <span class="qual">Agendar pelo WhatsApp</span>
+  </a>
+</section>
+
+<script>
+// ===================== EDITE AQUI =====================
+// preco: número em reais. selo (opcional): {texto:"Lançamento", cor:"vermelha"} ou cor:"amarela".
+// fundo: cor do card. blob: cor da luz atrás do cookie e do número.
+const PRODUTOS = [
+  { nome:"Vintage", preco:16.90, foto:"img/vintage.webp", fundo:"#F3DDD3", blob:"#6B1E2D",
+    descricao:"Massa tradicional caseira com toque de baunilha e pedaços de chocolate ao leite nobre. Sem recheio." },
+  { nome:"Caramelo Salgado", preco:18.90, foto:"img/caramelo-salgado.webp", fundo:"#F6E1C4", blob:"#8A4B1F",
+    descricao:"Massa tradicional caseira com toque de baunilha e pedaços de chocolate ao leite nobre, recheada com brigadeiro de caramelo salgado." },
+  { nome:"Vintage com Nutella", preco:19.90, foto:"img/vintage-nutella.webp", fundo:"#F3DDD3", blob:"#4A2418",
+    descricao:"Massa tradicional caseira com toque de baunilha, pedaços de chocolate ao leite e blend (nobre), com recheio de Nutella." },
+  { nome:"Cacau Dark", preco:20.90, selo:{texto:"Lançamento",cor:"vermelha"}, foto:"img/cacau-dark.webp", fundo:"#EFDCC8", blob:"#B5475A",
+    descricao:"Massa de cacau black caseira com gotas de chocolate nobre, recheada com chocolate blend nobre e chocolate branco nobre." },
+  { nome:"Red Lemon Siciliano", preco:21.90, selo:{texto:"Lançamento",cor:"amarela"}, foto:"img/red-lemon.webp", fundo:"#FBE7E4", blob:"#F7C62F",
+    descricao:"Massa red com cacau 50%, leve toque de baunilha e gotas de chocolate branco nobre, recheada com brigadeiro de limão siciliano." },
+  { nome:"Cacau Dark Nutella", preco:22.90, selo:{texto:"Lançamento",cor:"vermelha"}, foto:"img/cacau-dark-nutella.webp", fundo:"#EFDCC8", blob:"#B5475A",
+    descricao:"Massa de cacau black caseira com gotas de chocolate nobre, recheada com Nutella." },
+  { nome:"Bueno White", preco:25.90, foto:"img/bueno-white.webp", fundo:"#F3DDD3", blob:"#6B1E2D",
+    descricao:"Massa tradicional caseira com toque de baunilha, pedaços de chocolate branco e ao leite nobre, recheio de creme de Kinder Bueno e dois pedaços de Kinder Bueno por cima." },
+  { nome:"Biscoff", preco:25.90, selo:{texto:"Por tempo limitado",cor:"amarela"}, foto:"img/biscoff.webp", fundo:"#F6E1C4", blob:"#8A4B1F",
+    descricao:"Massa tradicional caseira com toque de baunilha e canela, pedaços de chocolate ao leite nobre e farofinha de biscoito Biscoff, recheada com chocolate branco nobre." },
+  { nome:"Gran Pistache", preco:26.90, foto:"img/gran-pistache.webp", fundo:"#EEF0DC", blob:"#5C6E35",
+    descricao:"Massa tradicional caseira com toque de baunilha, chocolate branco nobre e pedaços de pistache, recheio de creme de pistache e farofinha de pistache por cima." },
+];
+// Caixa de Cookies retirada por enquanto (pedido do Iago, 03/12). Para voltar, ver cardapio-bio_v1-paginas.html.
+const WHATSAPP = "5531989504406";            // 55 + DDD + número, só dígitos
+const WHATSAPP_TEXTO = "(31) 98950-4406";
+// ======================================================
+
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lista = [...PRODUTOS].sort((a,b)=>a.preco-b.preco);
+
+const faixa = (txt, cls='') => `<div class="faixa ${cls}" aria-hidden="true"><div class="trilho">${
+  Array(6).fill(`<span>${txt.map(t=>`${t}<i>•</i>`).join('')}</span>`).join('')}</div></div>`;
+
+// riscos que se desenham atrás do cookie (cada sabor com um ritmo diferente)
+function riscos(seed){
+  let r = seed*9301+49297, rnd = ()=> (r = (r*9301+49297)%233280)/233280;
+  const n = 14, off = rnd()*Math.PI;
+  let out = '';
+  for (let k=0;k<n;k++){
+    const t = off + k/n*2*Math.PI + (rnd()-.5)*.12;
+    const r1 = 41 + rnd()*2, r2 = r1 + (k%2 ? 4 : 7.5) + rnd()*2;
+    out += `<line pathLength="1" style="--d:${(k*0.035).toFixed(3)}s" x1="${(50+r1*Math.cos(t)).toFixed(2)}" y1="${(50+r1*Math.sin(t)).toFixed(2)}" x2="${(50+r2*Math.cos(t)).toFixed(2)}" y2="${(50+r2*Math.sin(t)).toFixed(2)}"/>`;
+  }
+  // traço solto, como feito à mão, por dentro dos riscos
+  let d = '', a0 = off + 0.6, a1 = a0 + Math.PI*1.7;
+  for (let k=0;k<=60;k++){ const t = a0 + (a1-a0)*k/60, rr = 37.5 + Math.sin(t*3+seed)*0.9;
+    d += (k?'L':'M') + (50+rr*Math.cos(t)).toFixed(2) + ' ' + (50+rr*Math.sin(t)).toFixed(2); }
+  out += `<path pathLength="1" style="--d:.1s" d="${d}"/>`;
+  return `<svg class="riscos" viewBox="0 0 100 100" aria-hidden="true">${out}</svg>`;
+}
+const acha = n => lista.find(p=>p.nome===n) || lista[0];
+const red = lista.find(p=>/Red Lemon/.test(p.nome)) || lista[1];
+let html = `
+<header class="capa wrap">
+  <div class="chamada">Cookies estilo New York<br>feitos em Ipatinga</div>
+  <div class="tampa">
+    <img class="logo" src="img/logo.webp" alt="Braun Cookies">
+    <p class="slogan">Seu dia acaba de ganhar um recheio extra de felicidade!</p>
+  </div>
+  <div class="trio" aria-hidden="true">
+    <img class="tras b1" src="${acha('Cacau Dark Nutella').foto}" alt="">
+    <img class="tras b3" src="${acha('Biscoff').foto}" alt="">
+    <img class="tras b2" src="${acha('Bueno White').foto}" alt="">
+    <img class="t1" src="${lista[0].foto}" alt="">
+    <img class="t3" src="${lista[lista.length-1].foto}" alt="">
+    <img class="t2" src="${red.foto}" alt="">
+  </div>
+  <div class="local">Delivery em Ipatinga, Santana do Paraíso e Coronel Fabriciano</div>
+</header>
+${faixa(['Braun Cookies','Recheio extra de felicidade'])}
+<section class="titulo wrap"><h1>Cookies</h1><p>Escolha quantos quiser de cada sabor e agende seu pedido pelo WhatsApp.</p></section>
+<section class="lista wrap">`;
+
+lista.forEach((p,i)=>{
+  html += `
+  <article class="card" data-nome="${esc(p.nome)}" style="--fundo:${p.fundo||'var(--creme)'};--blob:${p.blob||'var(--vinho)'}">
+    <div class="dentro">
+      <span class="n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>
+      <div class="topo"><span></span>${p.selo?`<span class="selo ${p.selo.cor}">${esc(p.selo.texto)}</span>`:''}</div>
+      <div class="foto">
+        <div class="luz"></div>${riscos(i+3)}<div class="sombra"></div>
+        <img src="${p.foto}" alt="Cookie ${esc(p.nome)}" ${i>1?'loading="lazy"':''} decoding="async">
+      </div>
+      <h2>${esc(p.nome)}</h2>
+      <p>${esc(p.descricao)}</p>
+      <div class="acoes">
+        <span class="preco">${brl(p.preco)}</span>
+        <span class="qtd" data-nome="${esc(p.nome)}"></span>
+      </div>
+    </div>
+  </article>`;
+  if (i===Math.floor(lista.length/2)-1) html += `</section>${faixa(['Sabores da semana','Feito com carinho'],'clara')}<section class="lista wrap" style="padding-top:0;padding-bottom:22px">`;
+});
+
+html += `
+  <article class="card" data-nome="Como agendar">
+    <div class="dentro">
+      <h2>Como agendar</h2>
+      <ol class="passos">
+        <li><i>1</i><div>Escolha os sabores e as quantidades aqui no cardápio.</div></li>
+        <li><i>2</i><div>Toque em <b>Agendar pedido</b>, escolha o dia e envie tudo pronto pelo <b>WhatsApp</b>.</div></li>
+        <li><i>3</i><div>Entregamos em <b>Ipatinga</b>, <b>Santana do Paraíso</b> e <b>Coronel Fabriciano</b>. O frete é calculado pelo seu endereço.</div></li>
+        <li><i>4</i><div>Pagamento por <b>Pix</b>, e seus cookies saem quentinhos para você.</div></li>
+      </ol>
+    </div>
+  </article>
+  <div class="rodape">WhatsApp <span class="num">${WHATSAPP_TEXTO}</span><br><a href="https://www.instagram.com/cookiesbraun/" target="_blank" rel="noopener">@cookiesbraun</a></div>
+</section>`;
+
+document.getElementById('cardapio').innerHTML = html;
+
+// ---------- movimento ----------
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cards = [...document.querySelectorAll('.card')];
+const zap = document.getElementById('zap'), zapTxt = document.getElementById('zapTxt');
+
+if (!reduz && 'IntersectionObserver' in window){
+  document.documentElement.classList.add('mov');
+  const vh = innerHeight;
+  cards.forEach(c=>{ if (c.getBoundingClientRect().top > vh*0.9) c.classList.add('antes') });
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting){ e.target.classList.remove('antes'); io.unobserve(e.target) } }),
+    {rootMargin:'0px 0px -12% 0px'});
+  cards.forEach(c=>io.observe(c));
+  setTimeout(()=>cards.forEach(c=>c.classList.remove('antes')), 15000); // segurança
+}
+
+// faixas correm conforme a rolagem (uma leitura por quadro, só transform)
+const trilhos = [...document.querySelectorAll('.faixa .trilho')];
+let pend = false;
+function quadro(){
+  pend = false; const y = scrollY;
+  if (!reduz) trilhos.forEach((t,k)=>{ const w = t.scrollWidth/6; const x = ((y*0.6 + k*120) % w);
+    t.style.transform = `translate3d(${k%2 ? x - w : -x}px,0,0)` });
+}
+addEventListener('scroll', ()=>{ if(!pend){ pend = true; requestAnimationFrame(quadro) } }, {passive:true});
+quadro();
+
+// ---------- pedido ----------
+const porNome = Object.fromEntries(lista.map(p=>[p.nome,p]));
+let pedido = {};
+try { const salvo = JSON.parse(localStorage.getItem('braun-pedido')||'{}'); for (const k in salvo) if (porNome[k] && salvo[k]>0) pedido[k]=Math.min(99,salvo[k]|0) } catch(e){}
+const folha = document.getElementById('folha'), veu = document.getElementById('veu');
+const itensEl = document.getElementById('itens'), totalEl = document.getElementById('total');
+const diaEl = document.getElementById('dia'), turnoEl = document.getElementById('turno');
+const enviar = document.getElementById('enviar'), nomeEl = document.getElementById('nome');
+
+const qtdHTML = (nome, q) => q>0
+  ? `<button type="button" data-acao="-" aria-label="Tirar um ${esc(nome)}">−</button><output aria-live="polite">${q}</output><button type="button" data-acao="+" aria-label="Mais um ${esc(nome)}">+</button>`
+  : `<button type="button" class="add" data-acao="+">+ Adicionar</button>`;
+
+function mensagem(){
+  const linhas = lista.filter(p=>pedido[p.nome]).map(p=>`${pedido[p.nome]}x ${p.nome}: ${brl(pedido[p.nome]*p.preco)}`);
+  const qtd = Object.values(pedido).reduce((a,b)=>a+b,0);
+  const total = lista.reduce((a,p)=>a+(pedido[p.nome]||0)*p.preco,0);
+  let m = `Olá, Braun Cookies! Quero agendar este pedido:\n\n${linhas.join('\n')}\n\nTotal dos cookies (${qtd}): ${brl(total)}`;
+  const dia = diaEl.value, turno = turnoEl.value;
+  if (dia){ const [a,mm,dd] = dia.split('-').map(Number); const dt = new Date(a,mm-1,dd);
+    m += `\nPara: ${dt.toLocaleDateString('pt-BR',{weekday:'long', day:'2-digit', month:'2-digit'})}${turno ? ', ' + ({'Manhã':'de manhã','Tarde':'à tarde','Noite':'à noite'})[turno] : ''}`; }
+  else m += `\nPara: ${turno ? turno.toLowerCase() + ' do ' : ''}próximo dia disponível`;
+  const nm = nomeEl.value.trim(); if (nm) m += `\nNome: ${nm}`;
+  m += `\n\nPode me passar o frete para o meu endereço?`;
+  return m;
+}
+function render(){
+  const qtd = Object.values(pedido).reduce((a,b)=>a+b,0);
+  const total = lista.reduce((a,p)=>a+(pedido[p.nome]||0)*p.preco,0);
+  document.querySelectorAll('.card .qtd').forEach(el=>{ const q = pedido[el.dataset.nome]||0; el.innerHTML = qtdHTML(el.dataset.nome,q); el.closest('.card').classList.toggle('tem', q>0) });
+  zapTxt.innerHTML = qtd ? `Agendar pedido <span class="cont">${qtd}</span> ${brl(total)}` : 'Agende seu pedido';
+  itensEl.innerHTML = qtd ? lista.filter(p=>pedido[p.nome]).map(p=>`<li><img src="${p.foto}" alt=""><div class="nm">${esc(p.nome)}<small>${brl(p.preco)} cada</small></div><span class="qtd" data-nome="${esc(p.nome)}">${qtdHTML(p.nome,pedido[p.nome])}</span></li>`).join('')
+                          : `<li class="vazio" style="display:block;background:none">Seu pedido está vazio. Escolha os sabores no cardápio.</li>`;
+  totalEl.textContent = brl(total);
+  enviar.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(mensagem());
+  enviar.style.opacity = qtd ? 1 : .5; enviar.style.pointerEvents = qtd ? 'auto' : 'none';
+  try { localStorage.setItem('braun-pedido', JSON.stringify(pedido)) } catch(e){}
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('.qtd button'); if (!b) return;
+  const nome = b.closest('.qtd').dataset.nome;
+  pedido[nome] = Math.max(0, Math.min(99, (pedido[nome]||0) + (b.dataset.acao==='+'?1:-1)));
+  if (!pedido[nome]) delete pedido[nome];
+  render();
+  if (!reduz){ zap.classList.remove('pulo'); void zap.offsetWidth; zap.classList.add('pulo') }
+});
+{ const h = new Date(); h.setDate(h.getDate()+1); diaEl.min = `${h.getFullYear()}-${String(h.getMonth()+1).padStart(2,'0')}-${String(h.getDate()).padStart(2,'0')}` }
+[nomeEl, diaEl, turnoEl].forEach(el=>el.addEventListener('input', ()=>{ enviar.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(mensagem()) }));
+// regra de horários: tarde só no fim de semana
+const TURNOS_SEMANA = ['Manhã','Noite'], TURNOS_FDS = ['Manhã','Tarde','Noite'];
+function atualizaTurnos(){
+  const antes = turnoEl.value;
+  if (!diaEl.value){ turnoEl.innerHTML = '<option value="">Escolha o dia</option>'; turnoEl.disabled = true; return }
+  const [a,mm,dd] = diaEl.value.split('-').map(Number), wd = new Date(a,mm-1,dd).getDay();
+  const fds = wd===0 || wd===6, ops = fds ? TURNOS_FDS : TURNOS_SEMANA;
+  turnoEl.innerHTML = '<option value="">Escolha</option>' + ops.map(o=>`<option${o===antes?' selected':''}>${o}</option>`).join('');
+  turnoEl.disabled = false;
+  document.getElementById('regra').innerHTML = fds
+    ? 'Fim de semana: entregas de <b>manhã, tarde ou noite</b>.'
+    : 'Dia de semana: entregas de <b>manhã ou noite</b>. A tarde fica só para sábado e domingo.';
+}
+diaEl.addEventListener('change', atualizaTurnos); diaEl.addEventListener('input', atualizaTurnos);
+[diaEl, turnoEl].forEach(el=>el.addEventListener('change', ()=>{ enviar.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(mensagem()) }));
+
+const primeiro = () => document.querySelector('.lista .card');
+function abre(){ folha.classList.add('aberto'); veu.classList.add('aberto'); folha.setAttribute('aria-hidden','false'); document.getElementById('fechar').focus({preventScroll:true}) }
+function fecha(){ folha.classList.remove('aberto'); veu.classList.remove('aberto'); folha.setAttribute('aria-hidden','true') }
+zap.addEventListener('click', ()=>{ if (Object.keys(pedido).length) abre(); else primeiro().scrollIntoView({behavior: reduz?'auto':'smooth', block:'start'}) });
+veu.addEventListener('click', fecha); document.getElementById('fechar').addEventListener('click', fecha);
+addEventListener('keydown', e=>{ if (e.key==='Escape') fecha() });
+render();
+</script>
+
+</body>
+</html>
