@@ -70,10 +70,11 @@
   .card .n{ position:absolute; top:14px; left:20px; font-family:var(--display); font-size:64px; line-height:1; color:var(--blob,var(--vinho)); opacity:.16; font-variant-numeric:tabular-nums }
   .card .topo{ align-self:stretch; display:flex; justify-content:space-between; align-items:center; font-size:10.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:.7; padding-left:62px; min-height:22px }
   .card h2{ font-family:var(--display); font-weight:400; font-size:clamp(28px,8.5vw,38px); line-height:1.05; margin:0; text-wrap:balance; max-width:12ch }
+  .card h2, .card p, .card .peso, .acoes{ position:relative; z-index:2 }
   .card .peso{ font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; opacity:.6; margin-top:6px }
   .foto{ position:relative; width:min(72vw,280px); max-width:100%; aspect-ratio:1; margin:14px 0 8px; display:grid; place-items:center }
   .foto .luz{ position:absolute; inset:4%; border-radius:50%; background:radial-gradient(closest-side, var(--blob,var(--vinho)) 0%, transparent 100%); opacity:.32 }
-  .foto .riscos{ position:absolute; inset:-6%; width:112%; height:112%; color:var(--blob,var(--vinho)); overflow:visible; animation:respira 4.5s ease-in-out infinite; will-change:transform }
+  .foto .riscos{ position:absolute; inset:0; width:100%; height:100%; color:var(--blob,var(--vinho)); overflow:visible; animation:respira 4.5s ease-in-out infinite; will-change:transform }
   .riscos line, .riscos path{ fill:none; stroke:currentColor; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0 }
   .riscos line{ stroke-width:2.4 } .riscos path{ stroke-width:1.3; opacity:.55 }
   .foto .sombra{ position:absolute; left:20%; right:20%; bottom:4%; height:9%; border-radius:50%; background:radial-gradient(closest-side, rgba(40,10,15,.45), transparent); will-change:transform }
@@ -246,7 +247,7 @@ function riscos(seed){
   let out = '';
   for (let k=0;k<n;k++){
     const t = off + k/n*2*Math.PI + (rnd()-.5)*.12;
-    const r1 = 41 + rnd()*2, r2 = r1 + (k%2 ? 4 : 7.5) + rnd()*2;
+    const r1 = 40 + rnd()*1.5, r2 = r1 + (k%2 ? 3.5 : 6.5) + rnd()*1.5;
     out += `<line pathLength="1" style="--d:${(k*0.035).toFixed(3)}s" x1="${(50+r1*Math.cos(t)).toFixed(2)}" y1="${(50+r1*Math.sin(t)).toFixed(2)}" x2="${(50+r2*Math.cos(t)).toFixed(2)}" y2="${(50+r2*Math.sin(t)).toFixed(2)}"/>`;
   }
   // traço solto, como feito à mão, por dentro dos riscos
@@ -262,7 +263,7 @@ let html = `
 <header class="capa wrap">
   <div class="chamada">Cookies estilo New York<br>feitos em Ipatinga</div>
   <div class="tampa">
-    <img class="logo" src="img/logo.webp" alt="Braun Cookies">
+    <img class="logo" src="img/logo.svg" alt="Braun Cookies">
     <p class="slogan">Seu dia acaba de ganhar um recheio extra de felicidade!</p>
   </div>
   <div class="trio" aria-hidden="true">
