@@ -146,6 +146,14 @@
   /* ---------- pílula flutuante ---------- */
   .pilula{ position:fixed; left:0; right:0; bottom:0; z-index:9; display:flex; justify-content:center; pointer-events:none;
            padding:10px max(16px, env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px)) }
+  .pilula{ flex-direction:column; align-items:center }
+  .aviso{ pointer-events:none; max-width:340px; margin:0 16px 10px; background:var(--vinho); color:var(--creme); font:500 14px/1.4 var(--texto); text-align:center; padding:11px 18px; border-radius:18px; box-shadow:0 10px 24px rgba(74,18,32,.3);
+    opacity:0; transform:translateY(12px) scale(.96); transition:opacity .25s ease, transform .35s cubic-bezier(.3,1.5,.5,1); position:relative }
+  .aviso::after{ content:''; position:absolute; left:50%; bottom:-6px; width:12px; height:12px; background:inherit; transform:translateX(-50%) rotate(45deg); border-radius:2px }
+  .aviso.on{ opacity:1; transform:none }
+  .aviso b{ font-weight:700; color:var(--amarelo) }
+  .qtd .add.chama{ animation:chama .9s ease-in-out 3 }
+  @keyframes chama{ 0%,100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(31,175,90,0) } 50%{ transform:scale(1.1); box-shadow:0 0 0 7px rgba(247,198,47,.55) } }
   .pilula .caixinha{ pointer-events:auto; width:100%; max-width:420px; background:var(--creme); border:2px solid var(--vinho); border-radius:60px; padding:5px; box-shadow:0 10px 24px rgba(74,18,32,.25) }
   .zap{ display:flex; align-items:center; justify-content:center; gap:10px; background:var(--zap); color:#fff; text-decoration:none; font:600 16px var(--texto); padding:13px 18px; border-radius:60px; border:2px solid var(--vinho) }
   .zap:active{ transform:scale(.98) }
@@ -184,7 +192,7 @@
 
 <main id="cardapio"></main>
 
-<div class="pilula"><div class="caixinha">
+<div class="pilula"><div class="aviso" id="aviso" role="status" aria-live="polite"></div><div class="caixinha">
   <button class="zap" id="zap" type="button">
     <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.770-1.09-4.52-3.93-4.66-4.11-.13-.18-1.11-1.48-1.110-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.220 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33Z"/></svg>
     <span class="qual" id="zapTxt">Monte seu pedido</span>
@@ -426,7 +434,15 @@ diaEl.addEventListener('change', atualizaTurnos); diaEl.addEventListener('input'
 const primeiro = () => document.querySelector('.lista .card');
 function abre(){ folha.classList.add('aberto'); veu.classList.add('aberto'); folha.setAttribute('aria-hidden','false'); document.getElementById('fechar').focus({preventScroll:true}) }
 function fecha(){ folha.classList.remove('aberto'); veu.classList.remove('aberto'); folha.setAttribute('aria-hidden','true') }
-zap.addEventListener('click', ()=>{ if (Object.keys(pedido).length) abre(); else primeiro().scrollIntoView({behavior: reduz?'auto':'smooth', block:'start'}) });
+const aviso = document.getElementById('aviso'); let tAviso;
+function pedeEscolha(){
+  aviso.innerHTML = 'Escolha seus cookies primeiro: toque em <b>+ Adicionar</b> nos sabores. Depois toque aqui para agendar pelo WhatsApp.';
+  aviso.classList.add('on'); clearTimeout(tAviso); tAviso = setTimeout(()=>aviso.classList.remove('on'), 4500);
+  primeiro().scrollIntoView({behavior: reduz?'auto':'smooth', block:'start'});
+  document.querySelectorAll('.qtd .add').forEach(b=>{ b.classList.remove('chama'); void b.offsetWidth; b.classList.add('chama') });
+}
+document.addEventListener('click', e=>{ if (e.target.closest('.add')) aviso.classList.remove('on') });
+zap.addEventListener('click', ()=>{ if (Object.keys(pedido).length){ aviso.classList.remove('on'); abre() } else pedeEscolha() });
 veu.addEventListener('click', fecha); document.getElementById('fechar').addEventListener('click', fecha);
 addEventListener('keydown', e=>{ if (e.key==='Escape') fecha() });
 render();
