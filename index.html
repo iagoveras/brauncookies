@@ -129,6 +129,8 @@
   .agenda .campo{ min-width:0 }
   .campo select{ font:500 15px var(--texto); color:var(--vinho); background:#fff; border:2px solid rgba(107,30,45,.35); border-radius:14px; padding:11px 10px; min-width:0; width:100% }
   .campo input[type=date]{ min-width:0; width:100%; min-height:48px }
+  .campo textarea{ font:500 15px/1.4 var(--texto); color:var(--vinho); background:#fff; border:2px solid rgba(107,30,45,.35); border-radius:14px; padding:11px 14px; resize:vertical; min-height:64px }
+  .campo textarea:focus{ outline:none; border-color:var(--vinho) }
   .campo input:focus{ outline:none; border-color:var(--vinho) }
   .folha .zap{ margin-top:16px }
   .vazio{ text-align:center; padding:18px 0 6px; font-size:14px }
@@ -212,7 +214,8 @@
     <label class="campo" for="turno">Período<select id="turno" disabled><option value="">Escolha o dia</option></select></label>
   </div>
   <p class="obs regra" id="regra">De segunda a sexta: <b>manhã ou noite</b>. Sábado e domingo: <b>manhã, tarde ou noite</b>.</p>
-  <p class="obs">Os pedidos são feitos sob encomenda. A gente confirma a data e o horário de entrega pelo WhatsApp.</p>
+  <p class="obs">Os pedidos são feitos sob encomenda. A data, o horário de entrega e o valor do frete são confirmados pelo WhatsApp.</p>
+  <label class="campo" for="endereco">Endereço de entrega<textarea id="endereco" rows="2" autocomplete="street-address" placeholder="Rua, número, bairro e cidade (e complemento, se tiver)"></textarea></label>
   <label class="campo" for="nome">Seu nome (opcional)<input id="nome" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?"></label>
   <a class="zap" id="enviar" href="https://wa.me/5531989504406" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.770-1.09-4.52-3.93-4.66-4.11-.13-.18-1.11-1.48-1.110-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.220 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33Z"/></svg>
@@ -375,7 +378,7 @@ try { const salvo = JSON.parse(localStorage.getItem('braun-pedido')||'{}'); for 
 const folha = document.getElementById('folha'), veu = document.getElementById('veu');
 const itensEl = document.getElementById('itens'), totalEl = document.getElementById('total');
 const diaEl = document.getElementById('dia'), turnoEl = document.getElementById('turno');
-const enviar = document.getElementById('enviar'), nomeEl = document.getElementById('nome');
+const enviar = document.getElementById('enviar'), nomeEl = document.getElementById('nome'), endEl = document.getElementById('endereco');
 
 const qtdHTML = (nome, q) => q>0
   ? `<button type="button" data-acao="-" aria-label="Tirar um ${esc(nome)}">−</button><output aria-live="polite">${q}</output><button type="button" data-acao="+" aria-label="Mais um ${esc(nome)}">+</button>`
@@ -391,7 +394,8 @@ function mensagem(){
     m += `\nPara: ${dt.toLocaleDateString('pt-BR',{weekday:'long', day:'2-digit', month:'2-digit'})}${turno ? ', ' + ({'Manhã':'de manhã','Tarde':'à tarde','Noite':'à noite'})[turno] : ''}`; }
   else m += `\nPara: ${turno ? turno.toLowerCase() + ' do ' : ''}próximo dia disponível`;
   const nm = nomeEl.value.trim(); if (nm) m += `\nNome: ${nm}`;
-  m += `\n\nPode me passar o frete para o meu endereço?`;
+  const end = endEl.value.trim().replace(/\s*\n\s*/g, ', ');
+  m += end ? `\nEndereço: ${end}\n\nPode me confirmar o frete, a data e o horário?` : `\n\nVou te mandar meu endereço para você calcular o frete.`;
   return m;
 }
 function render(){
@@ -415,7 +419,7 @@ document.addEventListener('click', e=>{
   if (!reduz){ zap.classList.remove('pulo'); void zap.offsetWidth; zap.classList.add('pulo') }
 });
 { const h = new Date(); h.setDate(h.getDate()+1); diaEl.min = `${h.getFullYear()}-${String(h.getMonth()+1).padStart(2,'0')}-${String(h.getDate()).padStart(2,'0')}` }
-[nomeEl, diaEl, turnoEl].forEach(el=>el.addEventListener('input', ()=>{ enviar.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(mensagem()) }));
+[nomeEl, endEl, diaEl, turnoEl].forEach(el=>el.addEventListener('input', ()=>{ enviar.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(mensagem()) }));
 // regra de horários: tarde só no fim de semana
 const TURNOS_SEMANA = ['Manhã','Noite'], TURNOS_FDS = ['Manhã','Tarde','Noite'];
 function atualizaTurnos(){
