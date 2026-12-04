@@ -32,7 +32,7 @@
   }
   *{ box-sizing:border-box }
   html{ background:var(--creme) }
-  body{ margin:0; background:var(--creme); color:var(--vinho); font-family:var(--texto); -webkit-tap-highlight-color:transparent; overflow-x:hidden }
+  body{ margin:0; background:var(--creme) url(img/padrao.webp) 0 0 / 134px 247px repeat; color:var(--vinho); font-family:var(--texto); -webkit-tap-highlight-color:transparent; overflow-x:hidden }
   #cardapio{ overflow-x:hidden; overflow-x:clip }
   .wrap{ padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)) }
 
@@ -161,6 +161,13 @@
   .mov .card.antes{ transform:translateY(60px) scale(.96); opacity:0 }
   .mov .card .foto img{ transition:transform .95s cubic-bezier(.25,1.45,.5,1) .15s }
   .mov .card.antes .foto img{ transform:translateY(-55%) rotate(-12deg) scale(.9) }
+  @property --ang{ syntax:'<angle>'; inherits:false; initial-value:0deg }
+  .mov .card .foto img{ --ang:0deg; -webkit-mask-image:conic-gradient(from -90deg, #000 var(--ang), transparent calc(var(--ang) + 1deg)); mask-image:conic-gradient(from -90deg, #000 var(--ang), transparent calc(var(--ang) + 1deg));
+    filter:grayscale(1) sepia(.35) contrast(1.5) brightness(1.15) drop-shadow(0 0 0 rgba(0,0,0,0)) }
+  .mov .card.ok:not(.antes) .foto img{ --ang:361deg; filter:grayscale(0) sepia(0) contrast(1) brightness(1) drop-shadow(0 12px 14px rgba(0,0,0,.35));
+    transition:transform .95s cubic-bezier(.25,1.45,.5,1) .15s, --ang 1.4s cubic-bezier(.45,.05,.35,1) .2s, filter .8s ease 1.4s }
+  .mov .card:not(.ok) .riscos path{ animation:esboco 1.2s ease-in-out infinite alternate }
+  @keyframes esboco{ from{ opacity:.2 } to{ opacity:.7 } }
   .mov .card .sombra{ transition:transform .95s cubic-bezier(.25,1.45,.5,1) .15s, opacity .6s .15s }
   .mov .card.antes .sombra{ transform:scale(.3); opacity:0 }
   .mov .card .riscos line, .mov .card .riscos path{ transition:stroke-dashoffset .5s cubic-bezier(.3,.7,.3,1) calc(.45s + var(--d,0s)) }
@@ -288,7 +295,7 @@ lista.forEach((p,i)=>{
       <div class="topo"><span></span>${p.selo?`<span class="selo ${p.selo.cor}">${esc(p.selo.texto)}</span>`:''}</div>
       <div class="foto">
         <div class="luz"></div>${riscos(i+3)}<div class="sombra"></div>
-        <img src="${p.foto}" alt="Cookie ${esc(p.nome)}" ${i>1?'loading="lazy"':''} decoding="async">
+        <img src="${p.foto}" alt="Cookie ${esc(p.nome)}" decoding="async" fetchpriority="${i<2?'high':'low'}">
       </div>
       <h2>${esc(p.nome)}</h2>
       <p>${esc(p.descricao)}</p>
@@ -322,6 +329,14 @@ document.getElementById('cardapio').innerHTML = html;
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cards = [...document.querySelectorAll('.card')];
 const zap = document.getElementById('zap'), zapTxt = document.getElementById('zapTxt');
+
+cards.forEach(c=>{
+  const img = c.querySelector('.foto img'); if (!img) return c.classList.add('ok');
+  const pronto = ()=> c.classList.add('ok');
+  if (img.complete && img.naturalWidth) (img.decode ? img.decode().then(pronto, pronto) : pronto());
+  else { img.addEventListener('load', ()=> (img.decode ? img.decode().then(pronto, pronto) : pronto()), {once:true}); img.addEventListener('error', pronto, {once:true}) }
+});
+setTimeout(()=>cards.forEach(c=>c.classList.add('ok')), 12000); // segurança
 
 if (!reduz && 'IntersectionObserver' in window){
   document.documentElement.classList.add('mov');
