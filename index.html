@@ -559,7 +559,7 @@ document.addEventListener('click', e=>{
   render();
   if (!reduz){ zap.classList.remove('pulo'); void zap.offsetWidth; zap.classList.add('pulo') }
 });
-{ const h = new Date(); h.setDate(h.getDate()+1); diaEl.min = `${h.getFullYear()}-${String(h.getMonth()+1).padStart(2,'0')}-${String(h.getDate()).padStart(2,'0')}` }
+{ const h = new Date(); diaEl.min = `${h.getFullYear()}-${String(h.getMonth()+1).padStart(2,'0')}-${String(h.getDate()).padStart(2,'0')}` }
 [nomeEl, cepEl, numEl, complEl, logEl, bairroEl, diaEl, turnoEl].forEach(el=>el.addEventListener('input', ()=>{ enviar.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(mensagem()) }));
 // regra de horários: tarde só no fim de semana
 const TURNOS_SEMANA = ['Manhã','Noite'], TURNOS_FDS = ['Manhã','Tarde','Noite'];
@@ -567,7 +567,10 @@ function atualizaTurnos(){
   const antes = turnoEl.value;
   if (!diaEl.value){ turnoEl.innerHTML = '<option value="">Escolha o dia</option>'; turnoEl.disabled = true; return }
   const [a,mm,dd] = diaEl.value.split('-').map(Number), wd = new Date(a,mm-1,dd).getDay();
-  const fds = wd===0 || wd===6, ops = fds ? TURNOS_FDS : TURNOS_SEMANA;
+  const fds = wd===0 || wd===6, agora = new Date();
+  const hoje = a===agora.getFullYear() && mm===agora.getMonth()+1 && dd===agora.getDate();
+  // hoje: esconde o período que já passou (manhã até 12h, tarde até 18h)
+  const ops = (fds ? TURNOS_FDS : TURNOS_SEMANA).filter(o => !hoje || ({'Manhã':12,'Tarde':18,'Noite':24})[o] > agora.getHours());
   turnoEl.innerHTML = '<option value="">Escolha</option>' + ops.map(o=>`<option${o===antes?' selected':''}>${o}</option>`).join('');
   turnoEl.disabled = false;
   document.getElementById('regra').innerHTML = fds
