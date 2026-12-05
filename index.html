@@ -457,6 +457,15 @@ function carregaMaps(){
     sc.async = true; sc.onerror = erro; document.head.appendChild(sc);
   });
 }
+function sem(s){ return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim() }
+function comp(r, tipo){ const c = r.address_components.find(c => c.types.includes(tipo)); return c ? c.long_name : '' }
+function cidadeOk(r, cid){ return r.address_components.some(c => (c.types.includes('administrative_area_level_2') || c.types.includes('locality')) && sem(c.long_name) === cid) }
+function palavras(s){ return sem(s).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w => w.length > 2 && !['rua','avenida','av','travessa','tv','alameda','praca','dos','das','del'].includes(w)).map(w => w.slice(0,4)) }
+function ruaOk(r, rua){ const a = palavras(rua), b = palavras(comp(r,'route')); if (!a.length || !b.length) return false;
+  return a.filter(w => b.includes(w)).length >= Math.ceil(Math.min(a.length, b.length)/2) }
+function diagonal(b){ const ne = b.getNorthEast(), sw = b.getSouthWest(), R = 6371000, rad = Math.PI/180;
+  const dLat = (ne.lat()-sw.lat())*rad, dLng = (ne.lng()-sw.lng())*rad*Math.cos((ne.lat()+sw.lat())/2*rad);
+  return R*Math.hypot(dLat, dLng) }
 async function calculaFrete(){
   const seq = ++freteSeq;
   const rua = endCep && endCep.rua ? endCep.rua : logEl.value.trim();
@@ -470,10 +479,13 @@ async function calculaFrete(){
     const bairro = endCep && endCep.bairro ? endCep.bairro : bairroEl.value.trim();
     const {results} = await new Geocoder().geocode({ address:`${rua}, ${num}, ${bairro}, ${cidade}, Brasil`, region:'br' });
     if (seq !== freteSeq) return;
-    const g = results[0];
-    const temNumero = g && g.address_components.some(c => c.types.includes('street_number'));
-    const preciso = g && ['ROOFTOP','RANGE_INTERPOLATED'].includes(g.geometry.location_type) && temNumero && !g.partial_match;
-    if (!preciso) throw new Error('endereço impreciso');
+    const cidadeEsperada = sem(endCep ? endCep.cidade : 'Ipatinga');
+    // 1) endereço exato: número da casa encontrado na cidade certa (aceita grafia diferente da rua/bairro)
+    // 2) rua curta sem numeração no Google: usa o meio da rua se ela tem até 600 m (erro de no máx. ~300 m)
+    const g = results.find(r => cidadeOk(r, cidadeEsperada) && ruaOk(r, rua) && ['ROOFTOP','RANGE_INTERPOLATED'].includes(r.geometry.location_type)
+                                 && comp(r,'street_number') === num.replace(/\D.*$/,''))
+           || results.find(r => cidadeOk(r, cidadeEsperada) && ruaOk(r, rua) && r.types.includes('route') && r.geometry.bounds && diagonal(r.geometry.bounds) <= 600);
+    if (!g) throw new Error('endereço impreciso');
     const loc = g.geometry.location;
     const resp = await fetch('https://routes.googleapis.com/directions/v2:computeRoutes', {
       method:'POST',
