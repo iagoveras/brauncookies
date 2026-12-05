@@ -276,9 +276,8 @@ const WHATSAPP_TEXTO = "(31) 98950-4406";
 // FRETE AUTOMÁTICO (Google Maps). Chave restrita ao site brauncookies.com.br.
 const GOOGLE_KEY = "AIzaSyBJVhTE8Xfn-OHgM_lren541Sq11x0C2tM";                       // cole a chave "AIza..." aqui
 const LOJA = "Av. José Cândido de Meire, 38, Bethânia, Ipatinga - MG, 35164-068";
-const CHUVA = false;                         // true em dia de chuva/feriado (+20%)
 const FRETE_MAX_KM = 30;                     // acima disso não entregamos
-// tabela do motoboy, "Loja sem retorno": [até km, valor normal, valor chuva/feriado]
+// tabela do motoboy, "Loja sem retorno": [até km, valor normal, valor chuva (só conferência interna, nunca usado no site)]
 const TABELA_FRETE = [[2,6.90,8.28],[4,9.30,11.16],[6,11.60,13.92],[8,13.80,16.56],[10,17.30,20.76],[12,20.80,24.96],
   [14,23.60,28.32],[16,25.70,30.84],[18,26.80,32.16],[20,30.00,36.00],[22,34.00,40.80],[24,36.00,43.20],[26,38.00,45.60],
   [28,40.00,48.00],[30,42.00,50.40]];
@@ -419,7 +418,7 @@ let freteSeq = 0, tFrete;
 
 function valorFrete(km){
   const linha = TABELA_FRETE.find(l => km <= l[0]);
-  return linha ? (CHUVA ? linha[2] : linha[1]) : null;
+  return linha ? linha[1] : null;   // sempre valor normal
 }
 function enderecoTexto(){
   const rua = endCep && endCep.rua ? endCep.rua : logEl.value.trim();
@@ -498,7 +497,7 @@ function mostraFrete(){
   if (frete.estado === 'calc') freteEl.innerHTML = 'Calculando o frete…';
   else if (frete.estado === 'ok') freteEl.innerHTML =
     `<div class="lin"><span>Cookies</span><b>${brl(totalCookies())}</b></div>
-     <div class="lin"><span>Frete (${String(frete.km).replace('.',',')} km)${CHUVA?' · chuva/feriado':''}</span><b>${brl(frete.valor)}</b></div>
+     <div class="lin"><span>Frete (${String(frete.km).replace('.',',')} km)</span><b>${brl(frete.valor)}</b></div>
      <div class="lin tot"><span>Total</span><b>${brl(totalCookies()+frete.valor)}</b></div>`;
   else if (frete.estado === 'longe') freteEl.innerHTML = `Esse endereço fica a ${String(frete.km).replace('.',',')} km. Entregamos até ${FRETE_MAX_KM} km, mas pode chamar no WhatsApp que a gente vê com você.`;
   else freteEl.innerHTML = 'Não conseguimos calcular o frete desse endereço com certeza. A gente te passa o valor pelo WhatsApp.<small>Confira o número e o CEP.</small>';
